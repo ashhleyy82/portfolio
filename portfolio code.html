@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashley Cahill Creative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #111110;
+    --ink-soft: #6b6b67;
+    --ink-faint: #c4c3be;
+    --paper: #f5f4f0;
+    --paper-warm: #eeede8;
+    --accent: #b5a48a;
+    --accent-dark: #7a6d57;
+    --white: #faf9f6;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --max: 1100px;
+    --gap: clamp(48px, 8vw, 96px);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px clamp(24px, 5vw, 72px);
+    background: rgba(250,249,246,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav.scrolled { border-color: var(--ink-faint); }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 18px;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-soft);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ── SECTIONS ── */
+  section { padding: var(--gap) clamp(24px, 5vw, 72px); }
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    margin-bottom: 40px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--accent);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding-top: 120px;
+    padding-bottom: clamp(48px, 7vw, 80px);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-line {
+    position: absolute;
+    top: 0; right: clamp(80px, 15vw, 200px);
+    width: 1px; height: 100%;
+    background: linear-gradient(to bottom, transparent, var(--ink-faint) 30%, var(--ink-faint) 70%, transparent);
+    opacity: 0.5;
+  }
+  .hero-number {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(100px, 18vw, 200px);
+    line-height: 0.85;
+    color: var(--paper-warm);
+    position: absolute;
+    right: clamp(-20px, -2vw, -40px);
+    bottom: clamp(40px, 7vw, 80px);
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.04em;
+  }
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.1s forwards;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(44px, 7.5vw, 96px);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    max-width: 700px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.25s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent-dark);
+  }
+  .hero-sub {
+    margin-top: 28px;
+    font-size: clamp(15px, 1.8vw, 18px);
+    font-weight: 300;
+    color: var(--ink-soft);
+    max-width: 420px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-cta {
+    margin-top: 44px;
+    display: flex; gap: 20px; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.55s forwards;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 28px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    background: transparent;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--ink); color: var(--white); }
+  .btn-fill { background: var(--ink); color: var(--white); }
+  .btn-fill:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn svg { width: 14px; height: 14px; }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    border-top: 1px solid var(--ink-faint);
+    border-bottom: 1px solid var(--ink-faint);
+    overflow: hidden;
+    padding: 14px 0;
+    background: var(--paper-warm);
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 22s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    display: inline-flex; align-items: center; gap: 28px;
+    padding: 0 28px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+
+  /* ── PORTFOLIO ── */
+  #portfolio { background: var(--white); }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+  .work-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--paper);
+    cursor: pointer;
+    group: true;
+  }
+  .work-card:nth-child(1) { grid-column: span 7; }
+  .work-card:nth-child(2) { grid-column: span 5; }
+  .work-card:nth-child(3) { grid-column: span 5; }
+  .work-card:nth-child(4) { grid-column: span 7; }
+  .work-card:nth-child(5) { grid-column: span 12; }
+
+  .card-img {
+    width: 100%; aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .work-card:nth-child(1) .card-img,
+  .work-card:nth-child(4) .card-img { aspect-ratio: 16/10; }
+  .work-card:nth-child(5) .card-img { aspect-ratio: 21/7; }
+
+  .card-img-inner {
+    width: 100%; height: 100%;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(28px, 4vw, 54px);
+    color: var(--ink-faint);
+    letter-spacing: -0.02em;
+  }
+  .work-card:hover .card-img-inner { transform: scale(1.04); }
+
+  /* placeholder color palettes per card */
+  .work-card:nth-child(1) .card-img { background: #e8e3da; }
+  .work-card:nth-child(2) .card-img { background: #dde4df; }
+  .work-card:nth-child(3) .card-img { background: #e2dce8; }
+  .work-card:nth-child(4) .card-img { background: #e8dfda; }
+  .work-card:nth-child(5) .card-img { background: #dde2e8; }
+
+  .card-info {
+    padding: 18px 20px 20px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .card-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  .card-cat {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+  .card-arrow {
+    width: 32px; height: 32px;
+    border: 1px solid var(--ink-faint);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .work-card:hover .card-arrow { background: var(--ink); border-color: var(--ink); }
+  .work-card:hover .card-arrow svg { stroke: var(--white); }
+  .card-arrow svg { width: 13px; height: 13px; stroke: var(--ink-soft); fill: none; stroke-width: 1.5; transition: stroke 0.2s; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--paper); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 80px);
+    max-width: var(--max);
+    margin: 0 auto;
+    align-items: start;
+  }
+  .about-portrait {
+    width: 100%; aspect-ratio: 3/4;
+    background: var(--paper-warm);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--ink-faint);
+  }
+  .about-text h2 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 46px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .about-text h2 em { font-style: italic; color: var(--accent-dark); }
+  .about-text p {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+  .about-stats {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding-top: 32px;
+    border-top: 1px solid var(--ink-faint);
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .stat-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 6px;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--ink-faint);
+    border: 1px solid var(--ink-faint);
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+  .service-card {
+    background: var(--white);
+    padding: clamp(28px, 3.5vw, 44px);
+    transition: background 0.2s;
+  }
+  .service-card:hover { background: var(--paper); }
+  .service-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .service-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .service-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+  .service-tags {
+    margin-top: 20px;
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid var(--ink-faint);
+    color: var(--ink-soft);
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--ink); color: var(--white); }
+  #contact .section-label { color: var(--accent); }
+  #contact .section-label::after { background: var(--accent-dark); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 80px);
+    max-width: var(--max);
+    margin: 0 auto;
+    align-items: start;
+  }
+  .contact-headline {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 58px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .contact-headline em { font-style: italic; color: var(--accent); }
+  .contact-note {
+    margin-top: 20px;
+    font-size: 15px;
+    font-weight: 300;
+    color: #9a9a96;
+    line-height: 1.7;
+  }
+  .contact-detail {
+    margin-top: 36px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .contact-email {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.5vw, 26px);
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 1px solid #444;
+    transition: border-color 0.2s;
+  }
+  .contact-email:hover { border-color: var(--accent); }
+
+  form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #6b6b67;
+    margin-bottom: 6px;
+    display: block;
+  }
+  input, textarea, select {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 300;
+    padding: 13px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+    -webkit-appearance: none;
+  }
+  input::placeholder, textarea::placeholder { color: #555553; }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  textarea { min-height: 120px; }
+  .btn-send {
+    align-self: flex-start;
+    background: var(--white);
+    color: var(--ink);
+    border: none;
+    padding: 14px 32px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-send:hover { background: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 28px clamp(24px, 5vw, 72px);
+    display: flex; align-items: center; justify-content: space-between;
+    color: #555553;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  footer a { color: #555553; text-decoration: none; transition: color 0.2s; }
+  footer a:hover { color: var(--accent); }
+  .footer-links { display: flex; gap: 24px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .about-portrait { aspect-ratio: 16/9; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .work-card:nth-child(n) { grid-column: span 12; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Ashley Cahill Creative</a>
+  <ul class="nav-links">
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-line"></div>
+  <div class="hero-number">AC</div>
+  <p class="hero-eyebrow">Graphic Design &amp; Digital Marketing</p>
+  <h1 class="hero-title">Design that<br><em>moves</em> people.</h1>
+  <p class="hero-sub">Visual storytelling and strategic marketing for brands that want to be remembered.</p>
+  <div class="hero-cta">
+    <a href="#portfolio" class="btn btn-fill">View Work
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+    </a>
+    <a href="#contact" class="btn">Get in touch</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item">Brand Identity <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Digital Marketing <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Campaign Strategy <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Visual Design <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Content Creation <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Art Direction <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Brand Identity <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Digital Marketing <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Campaign Strategy <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Visual Design <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Content Creation <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Art Direction <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div style="max-width:var(--max);margin:0 auto;">
+    <p class="section-label reveal">Selected work</p>
+  </div>
+  <div class="portfolio-grid">
+
+    <div class="work-card reveal">
+      <div class="card-img"><div class="card-img-inner">Lumière</div></div>
+      <div class="card-info">
+        <div>
+          <div class="card-title">Lumière Brand Identity</div>
+          <div class="card-cat">Branding · Print</div>
+        </div>
+        <div class="card-arrow">
+          <svg viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal" style="transition-delay:0.1s">
+      <div class="card-img"><div class="card-img-inner">Sage</div></div>
+      <div class="card-info">
+        <div>
+          <div class="card-title">Sage Social Campaign</div>
+          <div class="card-cat">Digital · Social</div>
+        </div>
+        <div class="card-arrow">
+          <svg viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal" style="transition-delay:0.15s">
+      <div class="card-img"><div class="card-img-inner">Forma</div></div>
+      <div class="card-info">
+        <div>
+          <div class="card-title">Forma Packaging Design</div>
+          <div class="card-cat">Packaging · 3D</div>
+        </div>
+        <div class="card-arrow">
+          <svg viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal" style="transition-delay:0.2s">
+      <div class="card-img"><div class="card-img-inner">Velo</div></div>
+      <div class="card-info">
+        <div>
+          <div class="card-title">Velo Digital Campaign</div>
+          <div class="card-cat">Marketing · Email</div>
+        </div>
+        <div class="card-arrow">
+          <svg viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal" style="transition-delay:0.25s">
+      <div class="card-img"><div class="card-img-inner">Nord Studio — Art Direction</div></div>
+      <div class="card-info">
+        <div>
+          <div class="card-title">Nord Studio — Brand &amp; Campaign</div>
+          <div class="card-cat">Art Direction · Strategy</div>
+        </div>
+        <div class="card-arrow">
+          <svg viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-portrait reveal">Your photo here</div>
+    <div class="about-text">
+      <p class="section-label reveal">About me</p>
+      <h2 class="reveal">Design with <em>purpose,</em><br>strategy with soul.</h2>
+      <p class="reveal">I'm a graphic designer and digital marketing manager with nearly a decade of experience building brands that look exceptional and perform even better. I work at the intersection of visual craft and strategic thinking — translating business goals into cohesive identities, campaigns, and creative systems that resonate with real audiences.</p>
+      <p class="reveal">Whether I'm developing a brand from the ground up or shaping a multi-channel marketing strategy, I bring the same approach: rigorous attention to detail, strong conceptual thinking, and a genuine investment in the work. I thrive in collaborative environments and know how to move between the big picture and the fine print without losing either.</p>
+      <div class="about-stats reveal">
+        <div>
+          <div class="stat-num">8+</div>
+          <div class="stat-label">Years experience</div>
+        </div>
+        <div>
+          <div class="stat-num">60+</div>
+          <div class="stat-label">Brands worked with</div>
+        </div>
+        <div>
+          <div class="stat-num">12</div>
+          <div class="stat-label">Industry awards</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="max-width:var(--max);margin:0 auto;">
+    <p class="section-label reveal">What I do</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-title">Brand Identity</div>
+      <div class="service-desc">Logo systems, visual languages, and brand guidelines that give organisations a consistent, compelling presence across every touchpoint.</div>
+      <div class="service-tags">
+        <span class="tag">Logo</span>
+        <span class="tag">Guidelines</span>
+        <span class="tag">Print</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-title">Digital Marketing</div>
+      <div class="service-desc">Full-funnel campaign strategy, execution, and reporting. Paid social, email, SEO — built around your audience and measured against real outcomes.</div>
+      <div class="service-tags">
+        <span class="tag">Social</span>
+        <span class="tag">Email</span>
+        <span class="tag">SEO</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-title">Art Direction</div>
+      <div class="service-desc">Creative direction for campaigns, photoshoots, and content. From concept to final asset, I ensure every visual decision serves the story.</div>
+      <div class="service-tags">
+        <span class="tag">Campaigns</span>
+        <span class="tag">Content</span>
+        <span class="tag">Video</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <p class="section-label">Let's talk</p>
+      <h2 class="contact-headline">Have a project<br>in <em>mind?</em></h2>
+      <p class="contact-note">Whether you need a full brand overhaul or a sharp campaign, I'd love to hear about it. I typically respond within 24 hours.</p>
+      <p class="contact-detail" style="margin-top:36px;margin-bottom:10px;">Email directly</p>
+      <a href="/cdn-cgi/l/email-protection#c7a6a4a6afaeababf6f687a0aaa6aeabe9a4a8aa" class="contact-email"><span class="__cf_email__" data-cfemail="4b2a282a232227277a7a0b2c262a222765282426">[email&#160;protected]</span></a>
+    </div>
+    <div>
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Your name" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="your@email.com" required>
+          </div>
+        </div>
+        <div>
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="What's this about?">
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell me about your project…" required></textarea>
+        </div>
+        <button type="submit" class="btn-send">Send message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Ashley Cahill Creative. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="#">LinkedIn</a>
+    <a href="#">Behance</a>
+    <a href="#">Instagram</a>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Nav scroll state
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible');
